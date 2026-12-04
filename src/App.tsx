@@ -96,7 +96,10 @@ function App() {
 
   return (
     <main className="container">
-      <h1>Student Management</h1>
+      <header className="page-header">
+        <h1>Student Management</h1>
+        <p className="subtitle">Add, view, and remove student records</p>
+      </header>
 
       {error && (
         <div className="error-banner" role="alert">
@@ -145,48 +148,53 @@ function App() {
             />
           </div>
 
-          <button type="submit" disabled={submitting}>
+          <button type="submit" className="primary-btn" disabled={submitting}>
             {submitting ? "Adding..." : "Add Student"}
           </button>
         </form>
       </section>
 
       <section className="card">
-        <h2>Students</h2>
+        <div className="section-header">
+          <h2>Students</h2>
+          <span className="count-badge">{students.length} total</span>
+        </div>
         {loading ? (
-          <p>Loading students...</p>
+          <p className="status-text">Loading students...</p>
         ) : students.length === 0 ? (
-          <p>No students found.</p>
+          <p className="status-text">No students found.</p>
         ) : (
-          <table className="student-table">
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Age</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {students.map((student) => (
-                <tr key={student.id}>
-                  <td>{student.name}</td>
-                  <td>{student.email}</td>
-                  <td>{student.age}</td>
-                  <td>
-                    <button
-                      type="button"
-                      className="delete-btn"
-                      onClick={() => handleDeleteStudent(student.id)}
-                      aria-label={`Delete ${student.name}`}
-                    >
-                      Delete
-                    </button>
-                  </td>
+          <div className="table-wrapper">
+            <table className="student-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Age</th>
+                  <th>Action</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {students.map((student) => (
+                  <tr key={student.id}>
+                    <td>{student.name}</td>
+                    <td>{student.email}</td>
+                    <td>{student.age}</td>
+                    <td>
+                      <button
+                        type="button"
+                        className="delete-btn"
+                        onClick={() => handleDeleteStudent(student.id)}
+                        aria-label={`Delete ${student.name}`}
+                      >
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
     </main>
