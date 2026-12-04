@@ -43,9 +43,9 @@ test.describe("Student Management", () => {
     await page.getByLabel("Age").fill("21");
     await page.getByRole("button", { name: "Add Student" }).click();
 
-    await expect(page.getByRole("cell", { name: "Aarav Kumar" })).toBeVisible();
-    await expect(page.getByRole("cell", { name: "aarav@example.com" })).toBeVisible();
-    await expect(page.getByRole("cell", { name: "21" })).toBeVisible();
+    await expect(page.getByRole("cell", { name: "Aarav Kumar", exact: true })).toBeVisible();
+    await expect(page.getByRole("cell", { name: "aarav@example.com", exact: true })).toBeVisible();
+    await expect(page.getByRole("cell", { name: "21", exact: true })).toBeVisible();
     await expect(page.getByLabel("Name")).toHaveValue("");
   });
 
@@ -68,10 +68,10 @@ test.describe("Student Management", () => {
 
     await page.goto("/");
 
-    await expect(page.getByRole("cell", { name: "Diya Nair" })).toBeVisible();
+    await expect(page.getByRole("cell", { name: "Diya Nair", exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Delete Diya Nair" }).click();
 
-    await expect(page.getByRole("cell", { name: "Diya Nair" })).not.toBeVisible();
+    await expect(page.getByRole("cell", { name: "Diya Nair", exact: true })).not.toBeVisible();
     await expect(page.getByText("No students found.")).toBeVisible();
   });
 
